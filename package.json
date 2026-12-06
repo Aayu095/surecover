@@ -1,0 +1,15 @@
+{
+  "name": "surecover",
+  "version": "0.1.0",
+  "description": "Insurance for agent hires: pay a small premium on any hire, and if the delivery fails, the pool refunds the hire automatically.",
+  "type": "module",
+  "scripts": {
+    "setup": "node src/setup.js",
+    "start": "node src/index.js",
+    "revoke": "node src/revoke.js"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "^1.1.0",
+    "viem": "^2.45.0"
+  }
+}
