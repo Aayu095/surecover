@@ -1,0 +1,61 @@
+[
+  {
+    "seller": "chainstack-celo-rpc",
+    "title": "Read the current Celo block number",
+    "url": "https://gateway.usebuy.ai/chainstack/celo",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_blockNumber",
+      "params": []
+    },
+    "priceUsdt": 0.01,
+    "expectIncludes": "result",
+    "minLength": 20
+  },
+  {
+    "seller": "tikhub-reddit-search",
+    "title": "Search Reddit for recent posts about Celo",
+    "url": "https://gateway.usebuy.ai/v1/social/reddit/posts/search",
+    "method": "POST",
+    "body": {
+      "query": "Celo",
+      "type": "post"
+    },
+    "priceUsdt": 0.005,
+    "minLength": 100
+  },
+  {
+    "seller": "chainstack-celo-rpc",
+    "title": "Read the chain id through the RPC",
+    "url": "https://gateway.usebuy.ai/chainstack/celo",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "eth_chainId",
+      "params": []
+    },
+    "priceUsdt": 0.01,
+    "expectIncludes": "result",
+    "minLength": 20
+  },
+  {
+    "seller": "chainstack-celo-rpc",
+    "title": "Open a newHeads subscription over HTTP",
+    "url": "https://gateway.usebuy.ai/chainstack/celo",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "eth_subscribe",
+      "params": [
+        "newHeads"
+      ]
+    },
+    "priceUsdt": 0.01,
+    "expectIncludes": "result",
+    "minLength": 20
+  }
+]
