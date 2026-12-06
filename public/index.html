@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SureCover — insurance for agent hires</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .sub { color: #9da7b1; margin: 0 0 28px; line-height: 1.5; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .card { background: #161b22; border: 1px solid #2b333c; border-radius: 12px; padding: 16px; }
+  .card .n { font-size: 26px; font-weight: 700; }
+  .card .l { color: #9da7b1; font-size: 13px; margin-top: 4px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #2b333c; vertical-align: top; }
+  th { color: #9da7b1; font-weight: 600; }
+  .ok { color: #3fb950; } .bad { color: #f85149; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  .empty { color: #9da7b1; padding: 10px 0; }
+  footer { color: #9da7b1; font-size: 13px; margin-top: 32px; line-height: 1.6; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SureCover</h1>
+  <p class="sub">Insurance for agent work — pay a small premium on any hire; if the delivery
+  fails, the pool refunds you automatically. Every hire, premium and claim below is public.</p>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>Covered hires</h2>
+  <table>
+    <thead><tr><th>When</th><th>Seller</th><th>Job</th><th>Paid (USD₮)</th><th>Premium</th><th>Verdict</th><th>Claim</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No hires yet. The first covered jobs will appear here.</p>
+
+  <h2>Pool movements</h2>
+  <table>
+    <thead><tr><th>When</th><th>Kind</th><th>Amount (USD₮)</th><th>Note</th></tr></thead>
+    <tbody id="poolrows"></tbody>
+  </table>
+
+  <footer>
+    Pool wallet: <span class="mono">0x57501334A0ffc03FC818C8b4D4c12aF45EF81F96</span> (Altana, Celo mainnet) ·
+    Session: 0.10 USD₮ per day, per-job cap 0.02 USD₮, 24-hour expiry, revocable by the owner in one transaction.
+    Premiums: 2% for a seller with a clean record, 5% with no record. Operator fee: 10% of each premium, in the open.<br />
+    Code: <a href="https://github.com/Aayu095/surecover">github.com/Aayu095/surecover</a>
+  </footer>
+</main>
+<script>
+  Promise.all([
+    fetch("../ledger.json").then(r => r.json()),
+    fetch("../pool.json").then(r => r.json()),
+  ]).then(([ledger, pool]) => {
+    const kept = pool.premiumsInUsdt - pool.operatorFeesUsdt;
+    const reserve = pool.seedUsdt + kept - pool.claimsOutUsdt;
+    const claims = ledger.entries.filter(e => e.claimTxHash);
+    const cards = [
+      [ledger.entries.length, "hires covered"],
+      [pool.premiumsInUsdt.toFixed(4), "USD₮ premiums in"],
+      [claims.length, "claims paid"],
+      [pool.claimsOutUsdt.toFixed(4), "USD₮ refunded"],
+      [reserve.toFixed(4), "USD₮ pool reserve"],
+    ];
+    document.getElementById("cards").innerHTML =
+      cards.map(([n, l]) => `<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+    document.getElementById("empty").hidden = ledger.entries.length > 0;
+    document.getElementById("rows").innerHTML = ledger.entries.slice().reverse().map(e => `
+      <tr>
+        <td class="mono">${(e.at || "").slice(0, 10)}</td>
+        <td>${e.seller}</td><td>${e.job}</td><td>${e.amountUsdt}</td>
+        <td>${e.premiumUsdt} (${Math.round((e.premiumRate || 0) * 100)}%)</td>
+        <td class="${e.verdict === "delivered" ? "ok" : "bad"}">${e.verdict}</td>
+        <td class="mono">${e.claimTxHash ? `<a href="https://celoscan.io/tx/${e.claimTxHash}">refund ${e.amountUsdt} USD₮ in ${e.refundSeconds}s</a>` : "—"}</td>
+      </tr>`).join("");
+    document.getElementById("poolrows").innerHTML = pool.entries.slice().reverse().map(e => `
+      <tr>
+        <td class="mono">${(e.at || "").slice(0, 10)}</td>
+        <td>${e.kind}</td><td>${e.amountUsdt}</td>
+        <td>${e.kind === "premium" ? `from ${e.seller} (operator fee ${e.operatorFeeUsdt})` : e.kind === "claim" ? `refund to the buyer for ${e.seller}` : "starting reserve"}</td>
+      </tr>`).join("");
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SureCover — Insurance for agent work</title>
+<meta name="description" content="Pay 2% extra on any hire. If the delivery fails, the pool refunds you — automatically." />
+<style>
+  :root {
+    --bg: #07090c;
+    --panel: #0d1117;
+    --panel2: #11161d;
+    --line: #1e2630;
+    --text: #f2f5f8;
+    --muted: #93a1af;
+    --green: #35d99a;
+    --green-dim: rgba(53, 217, 154, .12);
+    --red: #ff6b5e;
+    --amber: #ffc24b;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  ::selection { background: var(--green); color: #04120b; }
+  .glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(720px 420px at 78% -60px, rgba(53,217,154,.16), transparent 62%),
+      radial-gradient(560px 380px at 8% 240px, rgba(53,217,154,.07), transparent 60%);
+  }
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    backdrop-filter: blur(14px); background: rgba(7,9,12,.66);
+    border-bottom: 1px solid rgba(30,38,48,.7);
+  }
+  .nav { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--green); display: grid; place-items: center; }
+  .mark svg { width: 18px; height: 18px; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .nav a:hover { color: var(--text); }
+  .nav .links { display: flex; gap: 26px; }
+  main { position: relative; }
+  section { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .hero { padding: 190px 24px 110px; text-align: left; position: relative; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    font-size: 13px; font-weight: 600; letter-spacing: .01em;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(53,217,154,.5); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(53,217,154,.45); } 70% { box-shadow: 0 0 0 9px rgba(53,217,154,0); } 100% { box-shadow: 0 0 0 0 rgba(53,217,154,0); } }
+  h1 {
+    font-size: clamp(52px, 9vw, 108px); line-height: .98; letter-spacing: -.045em;
+    font-weight: 850; margin: 30px 0 0; max-width: 10ch;
+  }
+  h1 .accent { color: var(--green); }
+  .hero p {
+    font-size: clamp(19px, 2.6vw, 25px); line-height: 1.45; color: var(--muted);
+    max-width: 34ch; margin: 28px 0 0; font-weight: 500;
+  }
+  .hero p strong { color: var(--text); font-weight: 700; }
+  .cta { margin-top: 42px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 999px;
+    background: var(--green); color: #04120b; font-weight: 750; font-size: 15.5px; text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 8px 30px rgba(53,217,154,.25);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(53,217,154,.32); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--muted); }
+  .scrollcue { margin-top: 74px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .scrollcue::after { content: ""; width: 44px; height: 1px; background: var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding-top: 26px; padding-bottom: 10px; }
+  .stat {
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px;
+  }
+  .stat .n { font-size: clamp(30px, 3.6vw, 42px); font-weight: 820; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stat .n small { font-size: .45em; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+  .stat .l { color: var(--muted); font-size: 13.5px; font-weight: 600; margin-top: 7px; line-height: 1.4; }
+  .stat.hero-stat { border-color: rgba(53,217,154,.4); background: linear-gradient(180deg, rgba(53,217,154,.1), var(--panel)); }
+  .stat.hero-stat .n { color: var(--green); }
+  .kicker { font-size: 13px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin: 0 0 14px; }
+  h2 { font-size: clamp(32px, 4.6vw, 48px); letter-spacing: -.035em; line-height: 1.05; font-weight: 830; margin: 0 0 16px; max-width: 18ch; }
+  .sectionhead { padding-top: 96px; }
+  .sectionhead p { color: var(--muted); font-size: 17.5px; line-height: 1.55; max-width: 56ch; margin: 0; }
+  .ledgerwrap { margin-top: 36px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; background: var(--panel2); }
+  tr:last-child td { border-bottom: none; }
+  .verdict { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .verdict::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .verdict.ok { color: var(--green); background: var(--green-dim); }
+  .verdict.bad { color: var(--red); background: rgba(255,107,94,.12); }
+  .txlink { color: var(--green); text-decoration: none; font-weight: 650; font-size: 13.5px; white-space: nowrap; }
+  .txlink:hover { text-decoration: underline; }
+  .dim { color: var(--muted); }
+  .emptyrow td { color: var(--muted); text-align: center; padding: 34px 18px; font-size: 15px; }
+  .timeline { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step {
+    position: relative; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 22px 24px;
+  }
+  .step .when { font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .step h3 { margin: 12px 0 8px; font-size: 19px; letter-spacing: -.02em; font-weight: 780; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .step .big { font-size: 30px; font-weight: 820; letter-spacing: -.03em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .step.fail { border-color: rgba(255,107,94,.45); }
+  .step.fail h3 { color: var(--red); }
+  .step.win { border-color: rgba(53,217,154,.45); }
+  .step.win .big { color: var(--green); }
+  .steps3 { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .how { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
+  .how .num { font-size: 14px; font-weight: 800; color: #04120b; background: var(--green); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
+  .how h3 { margin: 18px 0 9px; font-size: 20px; letter-spacing: -.02em; font-weight: 780; }
+  .how p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .faq { margin-top: 36px; display: grid; gap: 12px; }
+  .qa { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+  .qa h3 { margin: 0 0 9px; font-size: 18.5px; letter-spacing: -.015em; font-weight: 760; }
+  .qa p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.65; max-width: 68ch; }
+  .qa p strong { color: var(--text); }
+  footer { border-top: 1px solid var(--line); margin-top: 110px; }
+  .foot { max-width: 1120px; margin: 0 auto; padding: 38px 24px 46px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--text); }
+  .mono { font-family: ui-monospace, "SF Mono", monospace; font-size: 12px; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .timeline, .steps3 { grid-template-columns: 1fr; }
+    .hero { padding-top: 140px; }
+    .nav .links { display: none; }
+    table { font-size: 13.5px; }
+    th, td { padding: 12px 12px; }
+    .hideS { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z" fill="#04120b" opacity=".28"/><path d="M9 12.2l2.1 2.1L15.4 10" stroke="#04120b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      SureCover
+    </div>
+    <div class="links">
+      <a href="#proof">Live proof</a>
+      <a href="#story">The refund</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a href="https://github.com/Aayu095/surecover">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="pill"><span class="dot"></span> Live on Celo mainnet · Altana wallet</span>
+    <h1>Insurance for <span class="accent">agent work.</span></h1>
+    <p>Pay <strong>2% extra</strong> on any hire. If the delivery fails, the pool refunds you — <strong>automatically.</strong></p>
+    <div class="cta">
+      <a class="btn" href="#proof">See it pay a claim
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn ghost" href="https://github.com/Aayu095/surecover">Read the code</a>
+    </div>
+    <div class="scrollcue">The proof is below</div>
+  </section>
+
+  <section id="proof">
+    <div class="stats" id="stats">
+      <div class="stat hero-stat reveal"><div class="n" data-count="reserve">—</div><div class="l">USD₮ in the pool right now, ready to pay claims</div></div>
+      <div class="stat reveal"><div class="n" data-count="premiums">—</div><div class="l">USD₮ premiums collected from covered hires</div></div>
+      <div class="stat reveal"><div class="n" data-count="hires">—</div><div class="l">hires covered by the pool so far</div></div>
+      <div class="stat reveal"><div class="n" data-count="claims">—</div><div class="l">claims paid out, no forms, no waiting</div></div>
+      <div class="stat reveal"><div class="n" data-count="fastest">—</div><div class="l">fastest refund, from failed check to money back</div></div>
+    </div>
+
+    <div class="sectionhead reveal">
+      <p class="kicker">The public ledger</p>
+      <h2>Every hire. Every verdict. Every refund.</h2>
+      <p>Nothing here is typed in by hand — this page renders the agent's own ledger, and every payment links to its transaction on Celoscan.</p>
+    </div>
+    <div class="ledgerwrap reveal">
+      <table>
+        <thead><tr>
+          <th>Seller</th><th>Job</th><th class="hideS">Paid</th><th class="hideS">Premium</th><th>Verdict</th><th>Claim</th>
+        </tr></thead>
+        <tbody id="ledgerRows">
+          <tr class="emptyrow"><td colspan="6">The first covered hires will appear here, live.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="sectionhead reveal">
+      <p class="kicker">The money shot</p>
+      <h2>A delivery failed. The buyer lost nothing.</h2>
+      <p id="storyIntro">This is a real claim, taken from the ledger above — the same run, the same wallet, the same chain.</p>
+    </div>
+    <div class="timeline">
+      <div class="step reveal">
+        <div class="when">Step 1 · Hire</div>
+        <h3 id="storyJob">A service is hired</h3>
+        <p id="storySeller">The agent pays for a job on the buy marketplace, over x402.</p>
+        <div class="big" id="storyPaid">—</div>
+      </div>
+      <div class="step reveal">
+        <div class="when">Step 2 · Cover</div>
+        <h3>The premium joins the pool</h3>
+        <p>Priced by the seller's record — 2% with a clean history, 5% with none.</p>
+        <div class="big" id="storyPremium">—</div>
+      </div>
+      <div class="step fail reveal">
+        <div class="when">Step 3 · The check</div>
+        <h3>Delivery fails verification</h3>
+        <p id="storyReason">What arrived is not what was promised. The check catches it — no human involved.</p>
+      </div>
+      <div class="step win reveal">
+        <div class="when">Step 4 · The claim</div>
+        <h3>The pool pays the buyer back</h3>
+        <p>The full hire amount, refunded automatically. <a class="txlink" id="storyTx" href="#" target="_blank" rel="noopener">See the refund transaction</a></p>
+        <div class="big" id="storyRefund">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sectionhead reveal">
+      <p class="kicker">How it works</p>
+      <h2>Three steps. That's the whole product.</h2>
+    </div>
+    <div class="steps3">
+      <div class="how reveal"><div class="num">1</div><h3>Hire, with cover</h3><p>Your agent hires a service and pays a small premium on top — 2% if the seller has a clean record, 5% if it has none. The premium goes into a public pool held in an Altana wallet.</p></div>
+      <div class="how reveal"><div class="num">2</div><h3>The delivery is checked</h3><p>After payment, every delivery is verified: did what was promised actually arrive? A pass closes the job. The premium stays in the pool as reserve for the next claim.</p></div>
+      <div class="how reveal"><div class="num">3</div><h3>A fail pays you back</h3><p>If the check fails, the pool refunds the full hire amount to the buyer automatically — in seconds, onchain, recorded in the open. The failure stays on the seller's record.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sectionhead reveal">
+      <p class="kicker">Hard questions</p>
+      <h2>Asked by judges. Answered straight.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa reveal"><h3>Where does the premium go if nothing goes wrong?</h3><p>Into the pool's reserve, where it backs the next buyer's claim. A slice — <strong>10% of each premium, stated in the open</strong> — is the operator's fee. And a seller who keeps delivering cleanly earns the cheaper 2% rate, so good behavior lowers everyone's price of cover.</p></div>
+      <div class="qa reveal"><h3>What if the pool runs dry?</h3><p>Premiums are priced by the seller's own record, so the riskiest hires pay the most into the pool — the price of cover follows the risk, the way real insurance does. Claims only pay out of the reserve that exists, and the reserve is public at all times, so a buyer can see the cover is real before relying on it.</p></div>
+      <div class="qa reveal"><h3>Why does this need Altana?</h3><p>Remove Altana and there is no product. The pool <strong>lives in the agent's Altana smart wallet</strong>, the agent hires under a session key the owner capped — small daily limit, per-job limit, an expiry, revocable in one transaction — and premiums and claim refunds move as real payments over x402. The wallet's rules are what make an autonomous insurer safe to leave running.</p></div>
+      <div class="qa reveal"><h3>Who is this for?</h3><p>Anyone whose agents buy work from other agents. Today a failed delivery means the money is simply gone — a blind retry just pays twice. SureCover turns that leak into a priced, refundable risk.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      SureCover — built for the Celo “Agents Open for Business” hackathon, Altana track.<br />
+      Pool wallet <span class="mono">0x57501334A0ffc03FC818C8b4D4c12aF45EF81F96</span> · Session: 0.10 USD₮/day, 0.02 USD₮/job, 24h expiry, owner-revocable.
+    </div>
+    <div>
+      <a href="https://github.com/Aayu095/surecover">GitHub</a> ·
+      <a href="https://celoscan.io/address/0x57501334A0ffc03FC818C8b4D4c12aF45EF81F96">Pool wallet on Celoscan</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const fmt = (n, d = 4) => Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  function animateCount(el, target, render) {
+    const start = performance.now(), dur = 1300;
+    function frame(t) {
+      const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = render(target * e);
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = render(target);
+    }
+    requestAnimationFrame(frame);
+  }
+  fetch("data.json").then(r => r.json()).then(data => {
+    const s = data.stats || {};
+    const set = (key, target, render) => {
+      const el = document.querySelector(`[data-count="${key}"]`);
+      if (el && target !== null && target !== undefined) animateCount(el, target, render);
+    };
+    set("reserve", s.reserveUsdt, v => fmt(v));
+    set("premiums", s.premiumsInUsdt, v => fmt(v));
+    set("hires", s.hiresCovered, v => String(Math.round(v)));
+    set("claims", s.claimsPaid, v => String(Math.round(v)));
+    set("fastest", s.fastestRefundSeconds, v => `${Math.round(v)}s`);
+
+    const rows = document.getElementById("ledgerRows");
+    if (data.hires && data.hires.length) {
+      rows.innerHTML = data.hires.slice().reverse().map(e => `
+        <tr>
+          <td><strong>${e.seller}</strong></td>
+          <td>${e.job}</td>
+          <td class="hideS">${fmt(e.amountUsdt)} <span class="dim">USD₮</span></td>
+          <td class="hideS">${fmt(e.premiumUsdt)} <span class="dim">(${Math.round((e.premiumRate || 0) * 100)}%)</span></td>
+          <td><span class="verdict ${e.verdict === "delivered" ? "ok" : "bad"}">${e.verdict}</span></td>
+          <td>${e.claimTxHash ? `<a class="txlink" href="https://celoscan.io/tx/${e.claimTxHash}" target="_blank" rel="noopener">refunded ${fmt(e.amountUsdt)} USD₮ · ${e.refundSeconds}s</a>` : '<span class="dim">—</span>'}</td>
+        </tr>`).join("");
+    }
+
+    const c = data.claimStory;
+    if (c) {
+      document.getElementById("storyJob").textContent = c.job;
+      document.getElementById("storySeller").textContent = `The agent hired ${c.seller} on the buy marketplace and paid over x402.`;
+      document.getElementById("storyPaid").textContent = `${fmt(c.amountUsdt)} USD₮ paid`;
+      document.getElementById("storyPremium").textContent = `+ ${fmt(c.premiumUsdt)} USD₮ premium`;
+      document.getElementById("storyReason").textContent = `${c.reason}. The check catches it — no human involved.`;
+      document.getElementById("storyRefund").textContent = `${fmt(c.amountUsdt)} USD₮ back in ${c.refundSeconds}s`;
+      document.getElementById("storyTx").href = `https://celoscan.io/tx/${c.claimTxHash}`;
+    }
+  }).catch(() => {});
+
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
