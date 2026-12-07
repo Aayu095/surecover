@@ -70,8 +70,8 @@
 
   /* ---------- HERO : the pool in its own cropped band ---------- */
   .hero { position: relative; overflow: hidden; padding: 0; max-width: none; }
-  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 108px 26px 0; position: relative; z-index: 3; }
-  .poolband { position: relative; height: 400px; overflow: hidden; margin-top: 0; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 112px 26px 26px; position: relative; z-index: 3; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 26px; }
+  .poolband { position: relative; height: 540px; overflow: hidden; margin: 0; }
   .hero h1 {
     font-family: "Clash Display", sans-serif; font-weight: 700;
     font-size: clamp(52px, 8.8vw, 108px); line-height: .92; letter-spacing: -.025em; margin: 0;
@@ -94,8 +94,8 @@
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
 
   .poolscene {
-    position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 36%);
-    width: min(680px, 125vw); aspect-ratio: 1; z-index: 1; pointer-events: none;
+    position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 24%);
+    width: min(520px, 44vw); aspect-ratio: 1; z-index: 1; pointer-events: none;
   }
   .poolscene .halo {
     position: absolute; inset: -14%; border-radius: 50%;
@@ -116,7 +116,7 @@
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .poolread {
     position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-start; padding-top: 12%; text-align: center;
+    align-items: center; justify-content: flex-start; padding-top: 17%; text-align: center;
   }
   .poolread .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
   .poolread .amt { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 72px); line-height: 1; margin-top: 10px; font-variant-numeric: tabular-nums; text-shadow: 0 4px 34px rgba(0,0,0,.55); }
@@ -233,6 +233,9 @@
   .foot .big { font-family: "Clash Display", sans-serif; font-size: clamp(40px, 7vw, 84px); font-weight: 700; color: #131b16; line-height: 1; letter-spacing: -.02em; }
 
   @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .poolband { height: 400px; }
+    .poolscene { width: min(440px, 88vw); }
     .pillnav .link, .pillnav .live { display: none; }
     .bignum { grid-template-columns: 1fr; gap: 6px; }
     .bignum .k { text-align: left; }
@@ -262,6 +265,7 @@
   <!-- 01 · THE PROMISE -->
   <section class="hero">
     <div class="hero-inner">
+      <div class="hero-text">
       <div class="chapter"><span class="no">01</span><span class="rule"></span><span class="name">The Promise</span></div>
       <h1 style="margin-top:34px;">
         <span class="line"><span>Insurance for</span></span>
@@ -272,7 +276,7 @@
         <a class="btn" href="#refund">See a claim get paid <i data-lucide="arrow-down"></i></a>
         <a class="btn ghost" href="https://github.com/Aayu095/surecover">Read the code</a>
       </div>
-    </div>
+      </div>
     <div class="poolband">
     <div class="poolscene" aria-hidden="true">
       <div class="halo"></div>
@@ -289,8 +293,9 @@
         </div>
       </div>
     </div>
-    <div class="scrollhint">Scroll <i data-lucide="arrow-down"></i></div>
     </div>
+    </div>
+    <div class="scrollhint">Scroll <i data-lucide="arrow-down"></i></div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="mqTrack"></div></div>
