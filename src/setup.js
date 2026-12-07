@@ -36,6 +36,10 @@ const session = await client.grantSession({
     spend: [{ limit: BigInt(Math.round(DAILY_CAP_USDT * 1e6)), period: "day", token: USDT_CELO }],
   },
   expiry,
+  // Skip the KeyStore registry entry for now: registering the key there is
+  // charged in CELO, and the account-level authorization does not depend on
+  // it. The key can be registered later with registerSessionKey.
+  register: false,
 });
 if (session.status !== "granted") {
   console.error("Session grant failed:", JSON.stringify(session.legs, null, 2));

@@ -16,6 +16,15 @@ The premium is priced by the seller's record: a seller who has delivered before 
 - Claims paid: 0
 - Pool reserve: 0 USD₮
 
+## Status
+
+The build is complete, and the full flow is logic-tested: premium pricing by seller record, delivery checks after payment, the automatic refund with its refund time recorded, and the public pool accounting. The live on-chain run is still pending, for one reason outside this code:
+
+- Activating the wallet takes a KeyStore registration fee of about 11 CELO (about $0.55), paid on the wallet's first action. The hackathon's CELO faucet gives 0.25 CELO per claim — far below that fee. Other builders in the Altana track reported the same gap.
+- Claims on both hackathon faucets (CELO code PM2M4C, USD₮ code QXO4ND) have also failed for this wallet since 6 Dec with "Failed to connect to node for chain 1", across 30+ attempts, while other participants claim successfully.
+
+Once about 12 CELO reaches the wallet (`0x57501334A0ffc03FC818C8b4D4c12aF45EF81F96`), `npm run setup` and `npm start` run the whole pipeline end to end: the session grant, the insured hires, the automatic refund, and the revoke.
+
 ## Run it
 
 ```
